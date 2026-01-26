@@ -1,0 +1,47 @@
+"use client";
+import { OrganizationSwitcher, UserButton } from "@clerk/nextjs";
+import { Building2Icon, BuildingIcon } from "lucide-react";
+import { Button } from "../ui/button";
+import Link from "next/link";
+
+export default function CustomUserButton() {
+  return (
+    <div suppressHydrationWarning>
+      <UserButton>
+      <UserButton.UserProfilePage
+        label="Organizations"
+        labelIcon={<BuildingIcon className="size-4" />}
+        url="organization"
+      >
+        <div className="p-4">
+          <h2>Manage Organization</h2>
+          <OrganizationSwitcher
+            hidePersonal={true}
+            afterCreateOrganizationUrl={"/submit"}
+            afterSelectPersonalUrl={"/submit"}
+            appearance={{
+              elements: {
+                rootBox: "w-full",
+              },
+            }}
+          />
+        </div>
+      </UserButton.UserProfilePage>
+      <UserButton.UserProfilePage
+        label="Admin"
+        labelIcon={<Building2Icon className="size-4" />}
+        url="admin"
+      >
+        <div className="p-4">
+          <h2>Admin Panel</h2>
+          <Button asChild size="default" className="w-full justify-start">
+            <Link href="/admin">
+              Go to Admin Panel
+            </Link>
+          </Button>
+        </div>
+      </UserButton.UserProfilePage>
+    </UserButton>
+    </div>
+  );
+}
